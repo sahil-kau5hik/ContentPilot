@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 245 247 250;
+  --surface: 255 255 255;
+  --line: 223 228 236;
+  --ink: 20 24 31;
+  --muted: 100 110 125;
+  --accent: 37 84 235;
+  --ok: 22 130 74;
+  --warn: 176 110 8;
+  --bad: 200 45 45;
+}
+.dark {
+  --bg: 14 18 24;
+  --surface: 22 27 35;
+  --line: 40 47 59;
+  --ink: 232 236 242;
+  --muted: 140 150 165;
+  --accent: 98 144 255;
+  --ok: 74 200 130;
+  --warn: 232 170 70;
+  --bad: 255 120 120;
+}
+
+body { @apply bg-bg text-ink font-sans antialiased; }
+
+@layer components {
+  .card { @apply rounded-lg border border-line bg-surface; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-primary { @apply btn bg-accent text-white hover:opacity-90; }
+  .btn-ghost { @apply btn border border-line text-ink hover:bg-bg; }
+  .input { @apply w-full rounded-md border border-line bg-surface px-3 py-2 text-sm placeholder:text-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent; }
+  .label { @apply mb-1 block text-sm font-medium; }
+}
